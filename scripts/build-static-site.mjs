@@ -12,6 +12,7 @@ const siteUrl = normalizeSiteUrl(process.env.SITE_URL || "https://gewuji.dev");
 const basePath = normalizeBasePath(process.env.PUBLIC_BASE_PATH || "/");
 const publicBaseUrl = new URL(basePath, `${siteUrl}/`).toString().replace(/\/$/, "");
 const googleAnalyticsId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID || "G-NCZSC59MVC";
+const clarityProjectId = process.env.NEXT_PUBLIC_CLARITY_ID || "x7wqieu2y0";
 const googleAdsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "";
 const analyticsPagePrefixes = [
   "buyer-guides/",
@@ -146,7 +147,7 @@ console.log(`PUBLIC_BASE_PATH=${basePath}`);
 console.log(
   `Analytics: google=${enabledFlag(googleAnalyticsId)} ` +
     `cloudflare=${enabledFlag(process.env.NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN)} ` +
-    `clarity=${enabledFlag(process.env.NEXT_PUBLIC_CLARITY_ID)}`
+    `clarity=${enabledFlag(clarityProjectId)}`
 );
 
 function loadLocalEnv() {
@@ -371,7 +372,7 @@ function buildAnalyticsTags({ includeGoogleAnalytics }) {
   const tags = [];
   const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
   const cloudflareToken = process.env.NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN;
-  const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID;
+  const clarityId = clarityProjectId;
   const primaryAnalyticsCheck = '(location.hostname === "gewuji.dev" || location.hostname === "www.gewuji.dev") && !/^\\/(?:lab|tools|docs|oldcao|en\\/tools)(?:\\/|$)/.test(location.pathname)';
 
   if (includeGoogleAnalytics && googleAnalyticsId) {

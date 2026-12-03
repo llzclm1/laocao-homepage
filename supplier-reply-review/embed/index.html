@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Proforma Invoice (PI) Pre-Deposit Checklist | GEWUJI</title>
+    <link rel="stylesheet" href="../../styles.css?v=20260704-bridge-archive" />
+    <style>
+      body { margin: 0; padding: 14px; background: #f4f1ea; }
+      .embed-box { display: grid; gap: 10px; padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+      .embed-checks { display: grid; gap: 6px; font-size: 13px; }
+      .embed-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <div class="embed-box">
+      <strong>Proforma Invoice (PI) &amp; Bank Check Before Deposit</strong>
+      <div class="embed-checks">
+        <label><input type="checkbox" class="e-pi" data-q="Confirm why PI company differs from quotation/license." /> 1. Seller name matches quotation &amp; license</label>
+        <label><input type="checkbox" class="e-pi" data-q="Confirm legal bank beneficiary name (explain HK/3rd-party account)." /> 2. Bank beneficiary matches PI seller</label>
+        <label><input type="checkbox" class="e-pi" data-q="List exact product version, material grade &amp; sample reference." checked /> 3. Exact product version &amp; sample reference</label>
+        <label><input type="checkbox" class="e-pi" data-q="Confirm packaging, labels &amp; barcode scope." /> 4. Packaging &amp; label scope stated</label>
+        <label><input type="checkbox" class="e-pi" data-q="State exact Incoterm (EXW/FOB/CIF/DDP) &amp; named port." checked /> 5. Incoterm &amp; named port stated</label>
+        <label><input type="checkbox" class="e-pi" data-q="Confirm lead-time start trigger (deposit + sample approval)." /> 6. Lead-time start trigger stated</label>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button type="button" id="e-run" class="bridge-button primary" style="padding:6px 12px;min-height:34px;font-size:13px;">Check Open Items</button>
+        <button type="button" id="e-copy" class="bridge-button ghost" hidden style="padding:6px 12px;min-height:34px;font-size:13px;">Copy Questions</button>
+        <span id="e-status" style="font-size:12px;color:var(--muted);"></span>
+      </div>
+      <pre id="e-out" hidden style="white-space:pre-wrap;margin:0;padding:10px;background:var(--soft);border:1px solid var(--line);border-radius:6px;font-size:12px;"></pre>
+      <div class="embed-foot">
+        <span>Runs locally · Communication check only</span>
+        <a href="https://gewuji.dev/supplier-reply-review/proforma-invoice-check/" target="_blank" rel="noopener">Powered by GEWUJI ↗</a>
+      </div>
+    </div>
+    <script>
+      document.getElementById("e-run").addEventListener("click", () => {
+        const qs = Array.from(document.querySelectorAll(".e-pi")).filter((x) => !x.checked).map((x) => x.dataset.q);
+        document.getElementById("e-status").textContent = `${qs.length} item(s) to clarify.`;
+        const out = document.getElementById("e-out");
+        out.textContent = qs.length ? `Subject: PI Clarification Before Deposit\n\nHello,\n\nPlease confirm in writing:\n${qs.map((q, i) => `${i + 1}. ${q}`).join("\n")}\n\nThank you.` : "All 6 quick checks confirmed.";
+        out.hidden = false;
+        document.getElementById("e-copy").hidden = false;
+      });
+      document.getElementById("e-copy").addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(document.getElementById("e-out").textContent); } catch {}
+        document.getElementById("e-copy").textContent = "Copied ✓";
+      });
+    </script>
+  </body>
+</html>
