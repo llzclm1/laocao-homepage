@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Checklist gratuito de Factura Proforma (PI) y cuenta bancaria para proveedores en China. Verifica beneficiario, Incoterms y condiciones antes de transferir un depósito."
+    />
+    <meta name="author" content="GEWUJI" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <meta name="color-scheme" content="light" />
+    <link rel="canonical" href="https://gewuji.dev/es/supplier-reply-review/proforma-invoice-check/" />
+    <link rel="alternate" hreflang="en" href="https://gewuji.dev/supplier-reply-review/proforma-invoice-check/" />
+    <link rel="alternate" hreflang="es" href="https://gewuji.dev/es/supplier-reply-review/proforma-invoice-check/" />
+    <link rel="alternate" hreflang="pl" href="https://gewuji.dev/pl/supplier-reply-review/proforma-invoice-check/" />
+    <link rel="alternate" hreflang="x-default" href="https://gewuji.dev/supplier-reply-review/proforma-invoice-check/" />
+    <link rel="icon" href="../../../favicon.svg" type="image/svg+xml" />
+    <title>Control de Factura Proforma (PI) y Cuenta Bancaria | GEWUJI</title>
+    <link rel="stylesheet" href="../../../styles.css?v=20260704-bridge-archive" />
+  </head>
+  <body class="bridge-page" data-page-type="supplier_reply_review">
+    <header class="bridge-header">
+      <a class="bridge-brand" href="../../../" aria-label="GEWUJI">
+        <span class="bridge-mark" aria-hidden="true"></span>
+        <span class="bridge-brand-text">
+          <strong>GEWUJI</strong>
+          <small>Control de Proforma PI (ES)</small>
+        </span>
+      </a>
+      <nav class="bridge-nav" aria-label="Navegación">
+        <a href="../">Revisar respuesta (ES)</a>
+        <a href="../../buyer-guides/como-revisar-un-proveedor-chino-antes-de-pagar/">Guía antes de pagar (ES)</a>
+        <a href="../../../supplier-reply-review/proforma-invoice-check/">English</a>
+        <a href="../../../pl/supplier-reply-review/proforma-invoice-check/">Polski</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="bridge-hero">
+        <div class="bridge-hero-inner">
+          <div class="bridge-hero-copy">
+            <p class="bridge-kicker">Herramienta gratuita · Ejecución local</p>
+            <h1>Control de Factura Proforma (PI) y Beneficiario Bancario</h1>
+            <p class="bridge-lead">Antes de transferir un anticipo a un proveedor chino, desmarca los puntos que falten en tu Factura Proforma (PI) y genera un correo de aclaración listo en inglés.</p>
+            <p class="bridge-boundary">Verificación de comunicación y consistencia; no sustituye debida diligencia legal ni bancaria.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bridge-section" id="pi-checker">
+        <div class="bridge-shell">
+          <div class="bridge-callout" style="display:grid;gap:14px;">
+            <h2 style="margin:0;">Desmarca cualquier punto ausente o dudoso en tu PI</h2>
+            <div style="display:grid;gap:10px;">
+              <label><input type="checkbox" class="pi-item" data-missing="Razón social del vendedor en PI coincide con cotización y licencia" data-q="Please confirm why the company name on the PI differs from the quotation or business license, and provide written authorization if an export agent is used." /> 1. El nombre legal en la PI coincide con la cotización</label>
+              <label><input type="checkbox" class="pi-item" data-missing="Nombre del beneficiario bancario coincide con el emisor de la PI (sin cuenta HK sin explicar)" data-q="Please confirm the exact legal bank beneficiary name and explain any difference from the PI issuer before we wire." /> 2. El beneficiario bancario coincide con el emisor de la PI</label>
+              <label><input type="checkbox" class="pi-item" data-missing="Versión exacta del producto, material y referencia de muestra aprobada" data-q="Please list the exact product version, material grade, dimensions, and approved sample/drawing reference on the PI." checked /> 3. Versión exacta, material y muestra aprobada figuran en la PI</label>
+              <label><input type="checkbox" class="pi-item" data-missing="Alcance de empaque y etiquetado incluido" data-q="Please confirm what packaging, labeling, and barcodes are included in the unit price versus billed separately." /> 4. Empaque y etiquetado están definidos explícitamente</label>
+              <label><input type="checkbox" class="pi-item" data-missing="Incoterm (EXW / FOB / CIF / DDP) y puerto nombrado" data-q="Please state the exact Incoterm (EXW, FOB, CIF, or DDP) and named port or destination on the PI." checked /> 5. Incoterm y puerto nombrado figuran en la PI</label>
+              <label><input type="checkbox" class="pi-item" data-missing="Evento que inicia el plazo de producción" data-q="Please confirm what event starts the production lead-time clock (deposit receipt, sample approval, or artwork sign-off)." /> 6. El inicio del plazo de producción está claro</label>
+              <label><input type="checkbox" class="pi-item" data-missing="Condición de pago del saldo (ej. tras inspección previa al envío)" data-q="Please confirm the balance payment trigger (e.g. after pre-shipment inspection or Bill of Lading copy)." /> 7. Condición de pago del saldo está escrita</label>
+              <label><input type="checkbox" class="pi-item" data-missing="Moneda, validez de PI y revisión si falla la muestra" data-q="Please state the PI validity date, settlement currency, and what happens if the pre-production sample does not meet the agreed spec." /> 8. Moneda, validez y términos de ajuste de muestra</label>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <button type="button" id="run-pi-check" class="bridge-button primary">Generar correo de aclaración (EN) →</button>
+              <span id="pi-status" style="font-size:13px;color:var(--muted);" aria-live="polite"></span>
+            </div>
+            <div id="pi-output" hidden style="display:grid;gap:12px;padding-top:12px;border-top:1px solid var(--line);">
+              <div><strong>Puntos por aclarar antes de transferir:</strong><ul id="pi-missing-list"></ul></div>
+              <div>
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                  <strong>Correo listo en inglés</strong>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <button type="button" id="copy-pi-email" class="bridge-button ghost" style="padding:6px 14px;min-height:36px;font-size:13px;">Copiar correo</button>
+                    <button type="button" id="copy-pi-summary" class="bridge-button ghost" style="padding:6px 14px;min-height:36px;font-size:13px;">Copiar resumen</button>
+                  </div>
+                </div>
+                <pre id="pi-email-text" style="white-space:pre-wrap;word-break:break-word;margin:0;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--soft);font:inherit;font-size:14px;line-height:1.55;"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="../../../marketing-events.js?v=20260715-funnel"></script>
+    <script>
+      (function () {
+        const btn = document.getElementById("run-pi-check");
+        const status = document.getElementById("pi-status");
+        const out = document.getElementById("pi-output");
+        const list = document.getElementById("pi-missing-list");
+        const emailBox = document.getElementById("pi-email-text");
+        const copyBtn = document.getElementById("copy-pi-email");
+        const copySummaryBtn = document.getElementById("copy-pi-summary");
+        if (!btn || !out) return;
+        let lastMissing = [];
+        btn.addEventListener("click", () => {
+          const unchecked = Array.from(document.querySelectorAll(".pi-item")).filter((el) => !el.checked);
+          lastMissing = unchecked.map((el) => el.dataset.missing);
+          list.innerHTML = (unchecked.length ? unchecked.map((el) => `<li>${el.dataset.missing}</li>`) : ["<li>Los 8 puntos clave de la PI están marcados.</li>"]).join("");
+          emailBox.textContent = unchecked.length
+            ? `Subject: Proforma Invoice Clarification Before Deposit - [PI Number]\n\nHello [Supplier Name],\n\nThank you for sending the Proforma Invoice. Before we arrange the deposit, please update or confirm the following points in writing:\n\n${unchecked.map((el, i) => `${i + 1}. ${el.dataset.q}`).join("\n")}\n\nOnce confirmed on the updated PI, we will proceed with the payment.\n\nThank you.`
+            : "All 8 core PI checks are marked confirmed. Confirm the final signed PDF matches your approved sample before wiring.";
+          status.textContent = `${unchecked.length} punto(s) abierto(s).`;
+          out.hidden = false;
+          if (typeof window.gewujiTrack === "function") window.gewujiTrack("buyer_pi_check_run", { open_items: unchecked.length, locale: "es" });
+        });
+        if (copyBtn) copyBtn.addEventListener("click", async () => {
+          try { if (navigator.clipboard) await navigator.clipboard.writeText(emailBox.textContent); } catch {}
+          copyBtn.textContent = "Copiado ✓"; setTimeout(() => { copyBtn.textContent = "Copiar correo"; }, 2000);
+          if (typeof window.gewujiTrack === "function") window.gewujiTrack("buyer_template_copy", { template_name: "pi_clarification_email_es", action_location: "pi_checker_es" });
+        });
+        if (copySummaryBtn) copySummaryBtn.addEventListener("click", async () => {
+          const summary = `Control de PI y Beneficiario\nPendientes (${lastMissing.length}): ${lastMissing.join("; ")}\nRevisado en https://gewuji.dev/es/supplier-reply-review/proforma-invoice-check/`;
+          try { if (navigator.clipboard) await navigator.clipboard.writeText(summary); } catch {}
+          copySummaryBtn.textContent = "Copiado ✓"; setTimeout(() => { copySummaryBtn.textContent = "Copiar resumen"; }, 2000);
+          if (typeof window.gewujiTrack === "function") window.gewujiTrack("buyer_template_copy", { template_name: "pi_check_summary_es", action_location: "pi_checker_es" });
+        });
+      })();
+    </script>
+  </body>
+</html>

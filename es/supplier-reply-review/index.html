@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Herramienta gratuita para revisar respuestas de proveedores chinos antes de pagar muestras o anticipos. Detecta omisiones de MOQ, empaque, Incoterms y cuenta bancaria."
+    />
+    <meta name="author" content="GEWUJI" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <meta name="color-scheme" content="light" />
+    <link rel="canonical" href="https://gewuji.dev/es/supplier-reply-review/" />
+    <link rel="alternate" hreflang="en" href="https://gewuji.dev/supplier-reply-review/" />
+    <link rel="alternate" hreflang="es" href="https://gewuji.dev/es/supplier-reply-review/" />
+    <link rel="alternate" hreflang="pl" href="https://gewuji.dev/pl/supplier-reply-review/" />
+    <link rel="alternate" hreflang="x-default" href="https://gewuji.dev/supplier-reply-review/" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <title>Revisar respuesta de proveedor chino | Verificador gratis | GEWUJI</title>
+    <link rel="stylesheet" href="../../styles.css?v=20260704-bridge-archive" />
+  </head>
+  <body class="bridge-page" data-page-type="supplier_reply_review">
+    <header class="bridge-header">
+      <a class="bridge-brand" href="../../" aria-label="GEWUJI">
+        <span class="bridge-mark" aria-hidden="true"></span>
+        <span class="bridge-brand-text">
+          <strong>GEWUJI</strong>
+          <small>Revisión de respuesta (ES)</small>
+        </span>
+      </a>
+      <nav class="bridge-nav" aria-label="Navegación">
+        <a href="../buyer-guides/como-revisar-un-proveedor-chino-antes-de-pagar/">Guía antes de pagar (ES)</a>
+        <a href="proforma-invoice-check/">Control de Proforma PI (ES)</a>
+        <a href="../../supplier-reply-review/">English</a>
+        <a href="../../pl/supplier-reply-review/">Polski</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="bridge-hero">
+        <div class="bridge-hero-inner">
+          <div class="bridge-hero-copy">
+            <p class="bridge-kicker">Herramienta gratuita · Ejecución local</p>
+            <h1>Verificador instantáneo de respuestas de proveedores chinos</h1>
+            <p class="bridge-lead">Pega la cotización o respuesta de tu proveedor en China. Detecta qué está confirmado, qué falta aclarar y genera preguntas listas en inglés antes de pagar un depósito.</p>
+            <p class="bridge-boundary">Análisis de comunicación únicamente; no sube datos ni reemplaza auditorías o inspecciones.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bridge-section" id="instant-checker">
+        <div class="bridge-shell">
+          <div class="bridge-callout" style="display:grid;gap:14px;">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <span style="font-size:13px;font-weight:600;color:var(--muted);">Ejemplos:</span>
+              <button type="button" class="bridge-button ghost" data-sample-reply="Yes, we can make it. Price depends on quantity. Sample fee is $120, delivery 7 days. Please T/T to start." style="padding:6px 12px;min-height:34px;font-size:13px;">“Price depends on quantity”</button>
+              <button type="button" class="bridge-button ghost" data-sample-reply="Tooling is $2,800. We can start next week. Please arrange 50% deposit to our HK account." style="padding:6px 12px;min-height:34px;font-size:13px;">“50% depósito a cuenta HK”</button>
+            </div>
+            <label for="reply-checker-input" style="font-weight:600;font-size:14px;">Mensaje o cotización del proveedor</label>
+            <textarea id="reply-checker-input" rows="4" placeholder="Pega aquí la respuesta del proveedor (precio, MOQ, muestra, tiempo de entrega, Incoterms o cuenta bancaria)..." style="width:100%;padding:12px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff;color:var(--ink);resize:vertical;"></textarea>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <button type="button" id="run-reply-check" class="bridge-button primary">Revisar puntos faltantes →</button>
+              <span id="reply-checker-status" style="font-size:13px;color:var(--muted);" aria-live="polite"></span>
+            </div>
+            <div id="reply-checker-output" hidden style="display:grid;gap:16px;padding-top:12px;border-top:1px solid var(--line);">
+              <div class="bridge-grid two">
+                <article class="bridge-card" style="margin:0;"><h3>Lo que parece indicado</h3><ul id="checker-stated-list"></ul></article>
+                <article class="bridge-card" style="margin:0;"><h3>Falta aclarar antes de pagar</h3><ul id="checker-missing-list"></ul></article>
+              </div>
+              <div>
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                  <strong>Correo listo en inglés para el proveedor</strong>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <button type="button" id="copy-checker-followup" class="bridge-button ghost" style="padding:6px 14px;min-height:36px;font-size:13px;">Copiar preguntas (EN)</button>
+                    <button type="button" id="copy-checker-summary" class="bridge-button ghost" style="padding:6px 14px;min-height:36px;font-size:13px;">Copiar resumen</button>
+                  </div>
+                </div>
+                <pre id="checker-followup-text" style="white-space:pre-wrap;word-break:break-word;margin:0;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--soft);font:inherit;font-size:14px;line-height:1.55;"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="../../marketing-events.js?v=20260715-funnel"></script>
+    <script>
+      (function () {
+        const input = document.getElementById("reply-checker-input");
+        const runBtn = document.getElementById("run-reply-check");
+        const statusEl = document.getElementById("reply-checker-status");
+        const outputEl = document.getElementById("reply-checker-output");
+        const statedList = document.getElementById("checker-stated-list");
+        const missingList = document.getElementById("checker-missing-list");
+        const followupEl = document.getElementById("checker-followup-text");
+        const copyBtn = document.getElementById("copy-checker-followup");
+        const copySummaryBtn = document.getElementById("copy-checker-summary");
+        if (!input || !runBtn || !outputEl) return;
+        let lastMissing = [];
+        const rules = [
+          { statedRe: /\b(moq|pcs|pieces|units)\b|\$\s*\d|\busd\s*\d/i, vagueRe: /\b(depends on quantity|best price|competitive price|flexible moq)\b/i, statedLabel: "Mención de precio o cantidad", missingLabel: "MOQ exacto y precio por tramo (ej. 100 / 500 / 1,000 uds.)", question: "What is the exact MOQ and unit price for [quantity tier 1] and [quantity tier 2]?" },
+          { statedRe: /\b(material|grade|mm|cm|aluminum|steel|silicone|abs|drawing|spec|version)\b/i, statedLabel: "Mención de material o especificación", missingLabel: "Grado de material exacto, medidas y versión de plano/producto", question: "Which exact material grade, dimensions, and drawing/product version does this quote cover?" },
+          { statedRe: /\b(stock sample|custom sample|pre-production sample|sample fee|sample cost)\b/i, statedLabel: "Mención de muestra o tarifa", missingLabel: "Si la muestra es de stock o personalizada y si es descontable del pedido", question: "Is the sample a stock item or customized to our spec, and is the sample fee deductible from a bulk order?" },
+          { statedRe: /\b(production time|lead time|after deposit|after sample approval|working days)\b/i, vagueRe: /\b(\d+\s*(days?|weeks?)|next week|soon|fast delivery)\b/i, statedLabel: "Mención de plazo de entrega", missingLabel: "Si el plazo cubre solo producción y cuándo empieza a contar", question: "Does the stated lead time cover production completion only, and does the clock start after deposit or sample approval?" },
+          { statedRe: /\b(packaging|carton|polybag|box|label|barcode)\b/i, statedLabel: "Mención de empaque", missingLabel: "Empaque y etiquetado incluidos vs. cargos adicionales", question: "What packaging and labeling are included in the unit price, and what is charged separately?" },
+          { statedRe: /\b(exw|fob|cif|ddp|ddu|dap|port|ningbo|shenzhen|shanghai)\b/i, statedLabel: "Mención de Incoterm o puerto", missingLabel: "Incoterm exacto (EXW / FOB / CIF / DDP) y puerto nombrado", question: "Which Incoterm (EXW, FOB, CIF, or DDP) and named port/destination apply to this quotation?" },
+          { statedRe: /\b(beneficiary|company name|invoice|alibaba|trade assurance|paypal)\b/i, vagueRe: /\b(t\/t|wire|deposit|hk account|bank|arrange payment)\b/i, statedLabel: "Mención de método de pago", missingLabel: "Razón social legal exacta del beneficiario bancario (especialmente cuenta en HK)", question: "Please confirm the exact legal company name on the commercial invoice and bank beneficiary account before payment." }
+        ];
+        function analyze(rawText) {
+          const text = rawText.trim();
+          if (!text) { statusEl.textContent = "Pega un mensaje o elige un ejemplo primero."; outputEl.hidden = true; return; }
+          const stated = [], missing = [], questions = [];
+          rules.forEach((rule) => {
+            const hasC = rule.statedRe.test(text), hasV = rule.vagueRe ? rule.vagueRe.test(text) : false;
+            if (hasC && !hasV) stated.push(rule.statedLabel);
+            else { if (hasC || hasV) stated.push(`${rule.statedLabel} (parcial)`); missing.push(rule.missingLabel); questions.push(rule.question); }
+          });
+          lastMissing = missing;
+          statedList.innerHTML = (stated.length ? stated : ["Sin especificaciones comerciales claras detectadas."]).map((i) => `<li>${i}</li>`).join("");
+          missingList.innerHTML = (missing.length ? missing : ["Los 7 puntos básicos aparecen cubiertos — confírmalos en una Proforma firmada."]).map((i) => `<li>${i}</li>`).join("");
+          followupEl.textContent = questions.length
+            ? `Subject: Clarification before next step - [Product Name]\n\nHello [Supplier Name],\n\nThank you for your reply. Before we move forward, please confirm these points in writing:\n\n${questions.map((q, i) => `${i + 1}. ${q}`).join("\n")}\n\nThank you.`
+            : "All 7 core dimensions appear referenced. Ask for one signed proforma invoice summarizing specs, sample basis, Incoterm, and beneficiary name.";
+          statusEl.textContent = `${missing.length} punto(s) por aclarar de 7 controles.`;
+          outputEl.hidden = false;
+          if (typeof window.gewujiTrack === "function") window.gewujiTrack("buyer_self_check_run", { flagged_count: missing.length, locale: "es" });
+        }
+        document.querySelectorAll("[data-sample-reply]").forEach((btn) => btn.addEventListener("click", () => { input.value = btn.dataset.sampleReply || ""; analyze(input.value); }));
+        runBtn.addEventListener("click", () => analyze(input.value));
+        if (copyBtn) copyBtn.addEventListener("click", async () => {
+          try { if (navigator.clipboard) await navigator.clipboard.writeText(followupEl.textContent); } catch {}
+          copyBtn.textContent = "Copiado ✓"; setTimeout(() => { copyBtn.textContent = "Copiar preguntas (EN)"; }, 2000);
+          if (typeof window.gewujiTrack === "function") window.gewujiTrack("buyer_template_copy", { template_name: "self_check_followup_es", action_location: "instant_checker_es" });
+        });
+        if (copySummaryBtn) copySummaryBtn.addEventListener("click", async () => {
+          const summary = `Resumen de revisión\nPendientes (${lastMissing.length}): ${lastMissing.join("; ")}\nRevisado en https://gewuji.dev/es/supplier-reply-review/`;
+          try { if (navigator.clipboard) await navigator.clipboard.writeText(summary); } catch {}
+          copySummaryBtn.textContent = "Copiado ✓"; setTimeout(() => { copySummaryBtn.textContent = "Copiar resumen"; }, 2000);
+          if (typeof window.gewujiTrack === "function") window.gewujiTrack("buyer_template_copy", { template_name: "self_check_summary_es", action_location: "instant_checker_es" });
+        });
+      })();
+    </script>
+  </body>
+</html>

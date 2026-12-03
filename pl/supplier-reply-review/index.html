@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Darmowe narzędzie online do sprawdzenia odpowiedzi chińskiego dostawcy przed próbką lub zaliczką. Wykryj brakujące dane o MOQ, cenie, opakowaniu i koncie bankowym."
+    />
+    <meta name="author" content="GEWUJI" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <meta name="color-scheme" content="light" />
+    <link rel="canonical" href="https://gewuji.dev/pl/supplier-reply-review/" />
+    <link rel="alternate" hreflang="en" href="https://gewuji.dev/supplier-reply-review/" />
+    <link rel="alternate" hreflang="es" href="https://gewuji.dev/es/supplier-reply-review/" />
+    <link rel="alternate" hreflang="pl" href="https://gewuji.dev/pl/supplier-reply-review/" />
+    <link rel="alternate" hreflang="x-default" href="https://gewuji.dev/supplier-reply-review/" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <title>Sprawdź odpowiedź chińskiego dostawcy | Darmowy test | GEWUJI</title>
+    <link rel="stylesheet" href="../../styles.css?v=20260704-bridge-archive" />
+  </head>
+  <body class="bridge-page" data-page-type="supplier_reply_review">
+    <header class="bridge-header">
+      <a class="bridge-brand" href="../../" aria-label="GEWUJI">
+        <span class="bridge-mark" aria-hidden="true"></span>
+        <span class="bridge-brand-text">
+          <strong>GEWUJI</strong>
+          <small>Kontrola odpowiedzi (PL)</small>
+        </span>
+      </a>
+      <nav class="bridge-nav" aria-label="Nawigacja">
+        <a href="../buyer-guides/weryfikacja-chinskiej-fabryki-przed-zaliczka/">Weryfikacja fabryki (PL)</a>
+        <a href="proforma-invoice-check/">Kontrola faktury PI (PL)</a>
+        <a href="../../supplier-reply-review/">English</a>
+        <a href="../../es/supplier-reply-review/">Español</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="bridge-hero">
+        <div class="bridge-hero-inner">
+          <div class="bridge-hero-copy">
+            <p class="bridge-kicker">Darmowe narzędzie · Działa lokalnie w przeglądarce</p>
+            <h1>Natychmiastowa kontrola odpowiedzi chińskiego dostawcy</h1>
+            <p class="bridge-lead">Wklej wiadomość lub wycenę od dostawcy z Chin (po angielsku lub polsku). Narzędzie wskaże, co jest potwierdzone, czego brakuje i wygeneruje gotowe pytania po angielsku przed wpłatą zaliczki.</p>
+            <p class="bridge-boundary">Narzędzie do analizy komunikacji — bez rejestracji i bez wysyłania danych na serwer.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bridge-section" id="instant-checker">
+        <div class="bridge-shell">
+          <div class="bridge-callout" style="display:grid;gap:14px;">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <span style="font-size:13px;font-weight:600;color:var(--muted);">Przykłady:</span>
+              <button type="button" class="bridge-button ghost" data-sample-reply="Yes, we can make it. Price depends on quantity. Sample fee is $120, delivery 7 days. Please T/T to start." style="padding:6px 12px;min-height:34px;font-size:13px;">„Price depends on quantity”</button>
+              <button type="button" class="bridge-button ghost" data-sample-reply="Tooling is $2,800. We can start next week. Please arrange 50% deposit to our HK account." style="padding:6px 12px;min-height:34px;font-size:13px;">„50% zaliczki na konto HK”</button>
+            </div>
+            <label for="reply-checker-input" style="font-weight:600;font-size:14px;">Treść wiadomości lub wyceny dostawcy</label>
+            <textarea id="reply-checker-input" rows="4" placeholder="Wklej odpowiedź dostawcy (cena, MOQ, próbka, czas produkcji, Incoterms, konto bankowe)..." style="width:100%;padding:12px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff;color:var(--ink);resize:vertical;"></textarea>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <button type="button" id="run-reply-check" class="bridge-button primary">Sprawdź brakujące szczegóły →</button>
+              <span id="reply-checker-status" style="font-size:13px;color:var(--muted);" aria-live="polite"></span>
+            </div>
+            <div id="reply-checker-output" hidden style="display:grid;gap:16px;padding-top:12px;border-top:1px solid var(--line);">
+              <div class="bridge-grid two">
+                <article class="bridge-card" style="margin:0;">
+                  <h3>Co wygląda na określone</h3>
+                  <ul id="checker-stated-list"></ul>
+                </article>
+                <article class="bridge-card" style="margin:0;">
+                  <h3>Braki / niejasności (zapytaj przed przelewem)</h3>
+                  <ul id="checker-missing-list"></ul>
+                </article>
+              </div>
+              <div>
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                  <strong>Gotowy e-mail do wysłania po angielsku</strong>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <button type="button" id="copy-checker-followup" class="bridge-button ghost" style="padding:6px 14px;min-height:36px;font-size:13px;">Kopiuj pytania (EN)</button>
+                    <button type="button" id="copy-checker-summary" class="bridge-button ghost" style="padding:6px 14px;min-height:36px;font-size:13px;">Kopiuj podsumowanie</button>
+                  </div>
+                </div>
+                <pre id="checker-followup-text" style="white-space:pre-wrap;word-break:break-word;margin:0;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--soft);font:inherit;font-size:14px;line-height:1.55;"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="../../marketing-events.js?v=20260715-funnel"></script>
+    <script>
+      (function () {
+        const input = document.getElementById("reply-checker-input");
+        const runBtn = document.getElementById("run-reply-check");
+        const statusEl = document.getElementById("reply-checker-status");
+        const outputEl = document.getElementById("reply-checker-output");
+        const statedList = document.getElementById("checker-stated-list");
+        const missingList = document.getElementById("checker-missing-list");
+        const followupEl = document.getElementById("checker-followup-text");
+        const copyBtn = document.getElementById("copy-checker-followup");
+        const copySummaryBtn = document.getElementById("copy-checker-summary");
+        if (!input || !runBtn || !outputEl) return;
+
+        let lastStated = [];
+        let lastMissing = [];
+
+        const rules = [
+          {
+            statedRe: /\b(moq|pcs|pieces|units|szt)\b|\$\s*\d|\busd\s*\d/i,
+            vagueRe: /\b(depends on quantity|best price|competitive price|flexible moq)\b/i,
+            statedLabel: "Wzmianka o cenie lub ilości",
+            missingLabel: "Dokładne MOQ i cena jednostkowa dla progów ilościowych (np. 100 / 500 / 1000 szt.)",
+            question: "What is the exact MOQ and unit price for [quantity tier 1] and [quantity tier 2]?"
+          },
+          {
+            statedRe: /\b(material|grade|mm|cm|aluminum|steel|silicone|abs|drawing|spec|version)\b/i,
+            statedLabel: "Wzmianka o materiale lub specyfikacji",
+            missingLabel: "Potwierdzony gatunek materiału, wymiary i wersja rysunku/produktu",
+            question: "Which exact material grade, dimensions, and drawing/product version does this quote cover?"
+          },
+          {
+            statedRe: /\b(stock sample|custom sample|pre-production sample|sample fee|sample cost)\b/i,
+            statedLabel: "Wzmianka o próbce lub koszcie próbki",
+            missingLabel: "Czy próbka jest z magazynu czy pod specyfikację i czy opłata podlega odliczeniu",
+            question: "Is the sample a stock item or customized to our spec, and is the sample fee deductible from a bulk order?"
+          },
+          {
+            statedRe: /\b(production time|lead time|after deposit|after sample approval|working days)\b/i,
+            vagueRe: /\b(\d+\s*(days?|weeks?)|next week|soon|fast delivery)\b/i,
+            statedLabel: "Wzmianka o czasie realizacji",
+            missingLabel: "Czy czas dotyczy tylko produkcji i od którego zdarzenia biegnie termin",
+            question: "Does the stated lead time cover production completion only, and does the clock start after deposit or sample approval?"
+          },
+          {
+            statedRe: /\b(packaging|carton|polybag|box|label|barcode)\b/i,
+            statedLabel: "Wzmianka o opakowaniu",
+            missingLabel: "Zakres opakowania i etykiet w cenie vs. dopłaty",
+            question: "What packaging and labeling are included in the unit price, and what is charged separately?"
+          },
+          {
+            statedRe: /\b(exw|fob|cif|ddp|ddu|dap|port|ningbo|shenzhen|shanghai)\b/i,
+            statedLabel: "Wzmianka o Incoterms lub porcie",
+            missingLabel: "Dokładny warunek Incoterm (EXW / FOB / CIF / DDP) i nazwany port",
+            question: "Which Incoterm (EXW, FOB, CIF, or DDP) and named port/destination apply to this quotation?"
+          },
+          {
+            statedRe: /\b(beneficiary|company name|invoice|alibaba|trade assurance|paypal)\b/i,
+            vagueRe: /\b(t\/t|wire|deposit|hk account|bank|arrange payment)\b/i,
+            statedLabel: "Wzmianka o metodzie płatności",
+            missingLabel: "Pełna nazwa prawna beneficjenta na fakturze i koncie bankowym (zwłaszcza przy koncie w HK)",
+            question: "Please confirm the exact legal company name on the commercial invoice and bank beneficiary account before payment."
+          }
+        ];
+
+        function analyze(rawText) {
+          const text = rawText.trim();
+          if (!text) {
+            statusEl.textContent = "Wklej treść odpowiedzi lub wybierz przykład powyżej.";
+            outputEl.hidden = true;
+            return;
+          }
+          const stated = [];
+          const missing = [];
+          const questions = [];
+          rules.forEach((rule) => {
+            const hasConcrete = rule.statedRe.test(text);
+            const hasVague = rule.vagueRe ? rule.vagueRe.test(text) : false;
+            if (hasConcrete && !hasVague) {
+              stated.push(rule.statedLabel);
+            } else {
+              if (hasConcrete || hasVague) stated.push(`${rule.statedLabel} (wymaga doprecyzowania)`);
+              missing.push(rule.missingLabel);
+              questions.push(rule.question);
+            }
+          });
+          lastStated = stated;
+          lastMissing = missing;
+          statedList.innerHTML = (stated.length ? stated : ["Brak konkretnych parametrów handlowych w wiadomości."]).map((i) => `<li>${i}</li>`).join("");
+          missingList.innerHTML = (missing.length ? missing : ["Wszystkie 7 obszarów zostały poruszone — potwierdź je na jednej podpisanej fakturze PI."]).map((i) => `<li>${i}</li>`).join("");
+          followupEl.textContent = questions.length
+            ? `Subject: Clarification before next step - [Product Name]\n\nHello [Supplier Name],\n\nThank you for your reply. Before we move forward, please confirm these points in writing:\n\n${questions.map((q, i) => `${i + 1}. ${q}`).join("\n")}\n\nThank you.`
+            : "All 7 core dimensions appear referenced. Ask for one signed proforma invoice summarizing specs, sample basis, Incoterm, and beneficiary name.";
+          statusEl.textContent = `Wykryto ${missing.length} otwartych punktów w 7 kontrolach.`;
+          outputEl.hidden = false;
+          if (typeof window.gewujiTrack === "function") {
+            window.gewujiTrack("buyer_self_check_run", { flagged_count: missing.length, locale: "pl" });
+          }
+        }
+
+        document.querySelectorAll("[data-sample-reply]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            input.value = btn.dataset.sampleReply || "";
+            analyze(input.value);
+          });
+        });
+        runBtn.addEventListener("click", () => analyze(input.value));
+        if (copyBtn) {
+          copyBtn.addEventListener("click", async () => {
+            try { if (navigator.clipboard) await navigator.clipboard.writeText(followupEl.textContent); } catch {}
+            copyBtn.textContent = "Skopiowano ✓";
+            setTimeout(() => { copyBtn.textContent = "Kopiuj pytania (EN)"; }, 2000);
+            if (typeof window.gewujiTrack === "function") window.gewujiTrack("buyer_template_copy", { template_name: "self_check_followup_pl", action_location: "instant_checker_pl" });
+          });
+        }
+        if (copySummaryBtn) {
+          copySummaryBtn.addEventListener("click", async () => {
+            const summary = `Podsumowanie weryfikacji odpowiedzi\nBraki (${lastMissing.length}): ${lastMissing.join("; ")}\nSprawdzono: https://gewuji.dev/pl/supplier-reply-review/`;
+            try { if (navigator.clipboard) await navigator.clipboard.writeText(summary); } catch {}
+            copySummaryBtn.textContent = "Skopiowano ✓";
+            setTimeout(() => { copySummaryBtn.textContent = "Kopiuj podsumowanie"; }, 2000);
+            if (typeof window.gewujiTrack === "function") window.gewujiTrack("buyer_template_copy", { template_name: "self_check_summary_pl", action_location: "instant_checker_pl" });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
