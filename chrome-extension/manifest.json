@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "GEWUJI — China Supplier & PI Checklist",
+  "version": "1.0.0",
+  "description": "Check Chinese supplier replies, Proforma Invoices (PI), and bank beneficiary consistency before paying a sample fee or deposit.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GEWUJI Supplier & PI Check"
+  }
+}

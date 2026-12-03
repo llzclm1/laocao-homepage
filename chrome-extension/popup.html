@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GEWUJI Supplier & PI Check</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="ext-header">
+      <div>
+        <strong>GEWUJI</strong>
+        <span>China Supplier &amp; PI Check</span>
+      </div>
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="reply">Reply</button>
+        <button type="button" class="tab" data-tab="pi">PI Check</button>
+      </div>
+    </header>
+
+    <main id="panel-reply" class="panel">
+      <textarea id="reply-input" rows="4" placeholder="Paste supplier quote or reply (MOQ, price, sample, HK account, Incoterm)..."></textarea>
+      <div class="row">
+        <button type="button" id="run-reply" class="btn primary">Check Gaps</button>
+        <button type="button" id="copy-reply" class="btn" hidden>Copy Questions</button>
+      </div>
+      <div id="reply-status" class="status"></div>
+      <ul id="reply-missing" class="list"></ul>
+      <pre id="reply-email" class="email" hidden></pre>
+    </main>
+
+    <main id="panel-pi" class="panel" hidden>
+      <p class="hint">Uncheck any item missing or mismatched on your Proforma Invoice:</p>
+      <div class="checks">
+        <label><input type="checkbox" class="pi-box" data-q="Confirm why PI company differs from quotation/license." /> 1. Seller name matches quote</label>
+        <label><input type="checkbox" class="pi-box" data-q="Confirm legal bank beneficiary name (explain HK/3rd-party account)." /> 2. Bank beneficiary matches PI</label>
+        <label><input type="checkbox" class="pi-box" data-q="List exact product version, material grade &amp; approved sample." checked /> 3. Spec &amp; sample reference</label>
+        <label><input type="checkbox" class="pi-box" data-q="Confirm packaging, labels &amp; barcode scope." /> 4. Packaging &amp; label scope</label>
+        <label><input type="checkbox" class="pi-box" data-q="State exact Incoterm (EXW/FOB/CIF/DDP) &amp; named port." checked /> 5. Incoterm &amp; named port</label>
+        <label><input type="checkbox" class="pi-box" data-q="Confirm lead-time start trigger (deposit + sample approval)." /> 6. Lead-time start trigger</label>
+      </div>
+      <div class="row">
+        <button type="button" id="run-pi" class="btn primary">Generate PI Email</button>
+        <button type="button" id="copy-pi" class="btn" hidden>Copy Email</button>
+      </div>
+      <pre id="pi-email" class="email" hidden></pre>
+    </main>
+
+    <footer class="ext-footer">
+      <a href="https://gewuji.dev/supplier-reply-review/" target="_blank" rel="noreferrer">Open Full Workbench ↗</a>
+      <a href="https://gewuji.dev/buyer-guides/" target="_blank" rel="noreferrer">Buyer Guides ↗</a>
+    </footer>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -227,10 +227,21 @@
                 </div>
                 <pre id="checker-followup-text" style="white-space:pre-wrap;word-break:break-word;margin:0;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--soft);font:inherit;font-size:14px;line-height:1.55;"></pre>
               </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border:1px dashed var(--line);border-radius:6px;background:var(--soft);">
+                <input type="text" id="supplier-label-input" placeholder="Supplier name (e.g. Factory A)" aria-label="Supplier name for comparison" style="flex:1;min-width:180px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:13px;background:#fff;" />
+                <button type="button" id="save-supplier-compare" class="bridge-button ghost" style="padding:6px 14px;min-height:36px;font-size:13px;">Save to 3-Supplier Comparison</button>
+              </div>
               <p style="margin:0;font-size:14px;">
                 Want a second pair of eyes on a complex quote or proforma invoice?
                 <a href="https://gewuji.dev/supplier-reply-review/before-payment/#start" data-track-event="buyer_review_start" data-track-location="instant_checker_result" data-track-label="Request Human Review">Request a focused human review →</a>
               </p>
+            </div>
+            <div id="supplier-compare-board" hidden style="display:grid;gap:12px;padding-top:14px;border-top:1px solid var(--line);">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+                <strong>Saved Local Supplier Comparison (up to 3 · stored in browser)</strong>
+                <button type="button" id="clear-supplier-compare" class="bridge-button ghost" style="padding:4px 10px;min-height:30px;font-size:12px;">Clear All</button>
+              </div>
+              <div id="supplier-compare-grid" class="bridge-grid three" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;"></div>
             </div>
           </div>
         </div>
@@ -766,6 +777,84 @@
           input.value = presets[presetKey];
           analyze(input.value);
         }
+
+        const COMPARE_KEY = "gewuji_supplier_compare_v1";
+        const labelInput = document.getElementById("supplier-label-input");
+        const saveCompareBtn = document.getElementById("save-supplier-compare");
+        const compareBoard = document.getElementById("supplier-compare-board");
+        const compareGrid = document.getElementById("supplier-compare-grid");
+        const clearCompareBtn = document.getElementById("clear-supplier-compare");
+
+        function loadSavedSuppliers() {
+          try {
+            const parsed = JSON.parse(window.localStorage.getItem(COMPARE_KEY) || "[]");
+            return Array.isArray(parsed) ? parsed : [];
+          } catch { return []; }
+        }
+
+        function saveSuppliers(items) {
+          try { window.localStorage.setItem(COMPARE_KEY, JSON.stringify(items.slice(0, 3))); } catch {}
+        }
+
+        function escapeText(value) {
+          return String(value || "").replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[ch]));
+        }
+
+        function renderCompareBoard() {
+          if (!compareBoard || !compareGrid) return;
+          const items = loadSavedSuppliers();
+          if (!items.length) {
+            compareBoard.hidden = true;
+            compareGrid.innerHTML = "";
+            return;
+          }
+          compareBoard.hidden = false;
+          compareGrid.innerHTML = items.map((item, idx) => `
+            <article class="bridge-card" style="margin:0;display:grid;gap:8px;align-content:start;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong>${escapeText(item.name)}</strong>
+                <button type="button" data-remove-compare="${idx}" style="border:none;background:none;cursor:pointer;color:var(--muted);font-size:12px;">Remove</button>
+              </div>
+              <p style="margin:0;font-size:13px;"><strong>Stated:</strong> ${item.statedCount}/7 · <strong>Open gaps:</strong> ${item.missingCount}</p>
+              <p style="margin:0;font-size:12px;color:var(--muted);">${item.missing.length ? escapeText(item.missing.slice(0, 3).join(" · ")) : "All 7 core dimensions referenced"}</p>
+            </article>
+          `).join("");
+          compareGrid.querySelectorAll("[data-remove-compare]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const idx = Number(btn.getAttribute("data-remove-compare"));
+              const next = loadSavedSuppliers().filter((_, i) => i !== idx);
+              saveSuppliers(next);
+              renderCompareBoard();
+            });
+          });
+        }
+
+        if (saveCompareBtn) {
+          saveCompareBtn.addEventListener("click", () => {
+            const items = loadSavedSuppliers();
+            const rawName = (labelInput && labelInput.value.trim()) || `Supplier ${items.length + 1}`;
+            const entry = {
+              name: rawName,
+              statedCount: Math.max(0, 7 - lastMissing.length),
+              missingCount: lastMissing.length,
+              missing: lastMissing.slice(0, 5)
+            };
+            const next = [entry, ...items.filter((x) => x.name !== rawName)].slice(0, 3);
+            saveSuppliers(next);
+            if (labelInput) labelInput.value = "";
+            renderCompareBoard();
+            if (typeof window.gewujiTrack === "function") {
+              window.gewujiTrack("buyer_compare_save", { saved_count: next.length });
+            }
+          });
+        }
+        if (clearCompareBtn) {
+          clearCompareBtn.addEventListener("click", () => {
+            saveSuppliers([]);
+            renderCompareBoard();
+          });
+        }
+        renderCompareBoard();
       })();
     </script>
   </body>
