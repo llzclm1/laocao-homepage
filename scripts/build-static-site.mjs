@@ -15,6 +15,7 @@ const googleAnalyticsId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID || "G-NCZS
 const clarityProjectId = process.env.NEXT_PUBLIC_CLARITY_ID || "x7wqieu2y0";
 const googleAdsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "";
 const analyticsPagePrefixes = [
+  "about/",
   "buyer-guides/",
   "china-supplier-checklist/",
   "contact/",
@@ -97,6 +98,7 @@ const copyEntries = [
   "nav",
   "oldcao",
   "privacy-policy",
+  "about",
   "product-spec-grabber",
   "robots.txt",
   "script.js",
@@ -502,6 +504,7 @@ function buildSitemap() {
     ["supplier-reply-review/sample-report/", "0.7"],
     ["supplier-reply-review/proforma-invoice-check/", "0.7"],
     ["field-materials/", "0.8"],
+    ["about/", "0.5"],
     ["contact/", "0.5"],
     ["privacy-policy/", "0.3"],
     ["terms-of-service/", "0.3"]
